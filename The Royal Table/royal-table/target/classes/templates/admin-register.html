@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Register - The Royal Table</title>
+    <style>
+        body { margin:0; font-family:Arial,sans-serif; background:#e3f2fd; }
+        header {
+            background:#2196f3; color:white; padding:12px 30px;
+            display:flex; justify-content:space-between; align-items:center;
+        }
+        header h1 { margin:0; }
+        header a { color:white; text-decoration:none; }
+
+        .container {
+            max-width:450px; margin:50px auto;
+            background:white; padding:30px;
+            border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.15);
+        }
+        h2 { text-align:center; color:#0d47a1; margin-top:0; }
+        label { display:block; margin-top:12px; font-weight:500; }
+        input[type="text"],
+        input[type="password"],
+        input[type="email"] {
+            width:100%; padding:8px 10px; margin-top:5px;
+            border-radius:6px; border:1px solid #90caf9; box-sizing:border-box;
+        }
+        .btn-primary {
+            margin-top:20px; width:100%; padding:10px;
+            border:none; border-radius:6px; background:#2196f3;
+            color:white; font-weight:600; cursor:pointer;
+        }
+        .btn-primary:hover { background:#1976d2; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>The Royal Table</h1>
+    <a th:href="@{/login}">Back</a>
+</header>
+
+<div class="container">
+    <h2>Admin Register</h2>
+
+    <form th:action="@{/admin/register}" th:object="${admin}" method="post">
+
+        <label>Admin ID</label>
+        <input type="text" th:field="*{adminId}" required>
+
+        <label>Name</label>
+        <input type="text" th:field="*{name}" required>
+
+        <label>Mobile</label>
+        <input type="text" th:field="*{mobile}" required>
+
+        <label>Email</label>
+        <input type="email" th:field="*{email}" required>
+
+        <label>Password</label>
+        <input type="password" th:field="*{password}" required>
+
+        <button type="submit" class="btn-primary">Register</button>
+    </form>
+</div>
+
+</body>
+</html>

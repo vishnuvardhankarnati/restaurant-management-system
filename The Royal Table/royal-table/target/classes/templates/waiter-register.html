@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Waiter Registration - The Royal Table</title>
+
+    <style>
+        body {
+            background: #e3f2fd;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .reg-card {
+            background: white;
+            padding: 30px;
+            width: 420px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            color: #0d47a1;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #0d47a1;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #90caf9;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            background: #2196f3;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .btn-primary:hover {
+            background: #1976d2;
+        }
+
+        .success {
+            margin-top: 10px;
+            padding: 8px;
+            background: #c8e6c9;
+            color: #1b5e20;
+            border-radius: 6px;
+            text-align: center;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="reg-card">
+    <h2>Waiter Registration</h2>
+
+    <div th:if="${param.success}" class="success">
+        Waiter Registered Successfully!
+    </div>
+
+    <form th:action="@{/waiter/register}" th:object="${waiter}" method="post">
+
+        <label>Waiter ID</label>
+        <input type="text" th:field="*{waiterId}" required>
+
+        <label>Name</label>
+        <input type="text" th:field="*{name}" required>
+
+        <label>Mobile</label>
+        <input type="text" th:field="*{mobile}" required>
+
+        <label>Email</label>
+        <input type="email" th:field="*{email}" required>
+
+        <label>Password</label>
+        <input type="password" th:field="*{password}" required>
+
+        <button type="submit" class="btn-primary">Register</button>
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login - The Royal Table</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e3f2fd;
+        }
+        header {
+            background: #2196f3;
+            color: white;
+            padding: 12px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 { margin: 0; }
+        header a { color: white; text-decoration: none; }
+
+        .container {
+            max-width: 400px;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        h2 {
+            text-align: center;
+            color: #0d47a1;
+            margin-top: 0;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 8px 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #90caf9;
+            box-sizing: border-box;
+        }
+        .btn-primary {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background: #2196f3;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background: #1976d2; }
+
+        .error {
+            color: #b71c1c;
+            background: #ffcdd2;
+            border-radius: 6px;
+            padding: 8px;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .small-link {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 13px;
+        }
+        .small-link a { color: #1976d2; text-decoration: none; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>The Royal Table</h1>
+    <a th:href="@{/login}">Back</a>
+</header>
+
+<div class="container">
+    <h2>Admin Login</h2>
+
+    <div th:if="${error}" class="error" th:text="${error}"></div>
+
+    <form th:action="@{/admin/login}" method="post">
+        <label>Admin ID</label>
+        <input type="text" name="adminId" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit" class="btn-primary">Login</button>
+    </form>
+
+    <div class="small-link">
+        New admin? <a th:href="@{/admin/register}">Register here</a>
+    </div>
+</div>
+
+</body>
+</html>

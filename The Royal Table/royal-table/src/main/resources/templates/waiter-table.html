@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Table Details - The Royal Table</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e3f2fd;
+        }
+        header {
+            background: #2196f3;
+            color: white;
+            padding: 12px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 { margin: 0; }
+        header a { color: white; text-decoration: none; }
+
+        .container {
+            max-width: 1100px;
+            margin: 25px auto;
+            display: flex;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            padding: 20px;
+            flex: 1;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #0d47a1;
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+        .VACANT  { background:#c8e6c9; color:#1b5e20; }
+        .RESERVED{ background:#fff9c4; color:#f57f17; }
+        .OCCUPIED{ background:#ffcdd2; color:#b71c1c; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        th, td {
+            border-bottom: 1px solid #e0e0e0;
+            padding: 6px 4px;
+            text-align: left;
+        }
+        th { background: #e3f2fd; }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: none;
+            background: #2196f3;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .btn:hover { background:#1976d2; }
+        .btn-danger { background:#e53935; }
+        .btn-danger:hover { background:#c62828; }
+        .btn-secondary { background:#90a4ae; }
+        .btn-secondary:hover { background:#607d8b; }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        select, input[type="number"], input[readonly] {
+            width: 100%;
+            padding: 7px 9px;
+            margin-top: 4px;
+            border-radius: 6px;
+            border: 1px solid #90caf9;
+            box-sizing: border-box;
+        }
+
+        .total-box {
+            margin-top: 10px;
+            padding: 8px;
+            background:#e3f2fd;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 th:text="'Table ' + ${table.tableNumber} + ' - The Royal Table'">Table</h1>
+    <a th:href="@{/waiter/dashboard}">Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+    <!-- LEFT: Table + Reservation Info -->
+    <div class="card">
+        <h2>Table Info</h2>
+        <p>
+            <strong>Table Number:</strong>
+            <span th:text="${table.tableNumber}">1</span>
+        </p>
+        <p>
+            <strong>Status:</strong>
+            <span class="status-pill"
+                  th:class="'status-pill ' + ${table.status}"
+                  th:text="${table.status}">VACANT</span>
+        </p>
+
+        <h3>Reservations</h3>
+
+        <div th:if="${#lists.isEmpty(reservations)}">
+            <p>No active reservations for this table.</p>
+        </div>
+
+        <div th:if="${!#lists.isEmpty(reservations)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Persons</th>
+                    <th>Mobile</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="r : ${reservations}">
+                    <td th:text="${r.customerName}">Name</td>
+                    <td th:text="${r.reservationDate}">Date</td>
+                    <td th:text="${r.reservationTime}">Time</td>
+                    <td th:text="${r.numPersons}">2</td>
+                    <td th:text="${r.mobile}">9876543210</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <a th:href="@{/waiter/dashboard}" class="btn" style="margin-top:15px;">Back to Tables</a>
+    </div>
+
+    <!-- RIGHT: Order Section -->
+    <div class="card">
+        <h2>Order for this Table</h2>
+
+        <!-- If no order yet -->
+        <div th:if="${order == null}">
+            <p>No active order for this table.</p>
+            <form th:action="@{'/waiter/table/' + ${table.tableNumber} + '/start-order'}"
+                  method="post">
+                <button type="submit" class="btn">Start Order</button>
+            </form>
+        </div>
+
+        <!-- If order exists -->
+        <div th:if="${order != null}">
+
+            <!-- Add item form -->
+            <form th:action="@{'/waiter/table/' + ${table.tableNumber} + '/add-item'}"
+                  method="post">
+
+                <input type="hidden" name="orderId" th:value="${order.id}"/>
+
+                <label>Category (info only)</label>
+                <select id="categorySelect">
+                    <option value="">-- Any --</option>
+                    <option value="VEG">VEG</option>
+                    <option value="NONVEG">NON-VEG</option>
+                </select>
+
+                <label>Sub Category</label>
+                <select id="subCategorySelect">
+                    <option value="">-- Any --</option>
+                    <option value="STARTER">Starter</option>
+                    <option value="MAIN">Main Course</option>
+                    <option value="DESSERT">Dessert</option>
+                </select>
+
+                <label>Menu Item</label>
+                <select name="menuItemId" id="menuItemSelect" required>
+                    <option value="">-- Select Item --</option>
+                    <option th:each="m : ${menuItems}"
+                            th:value="${m.id}"
+                            th:text="${m.name + ' (' + m.category + ' ' + m.subCategory + ') - ₹' + m.price}"
+                            th:attr="data-category=${m.category},data-sub=${m.subCategory},data-price=${m.price}">
+                    </option>
+                </select>
+
+                <label>Quantity</label>
+                <input type="number" name="quantity" id="quantityInput" value="1" min="1" required/>
+
+                <label>Line Total (auto)</label>
+                <input type="text" id="linePrice" readonly/>
+
+                <button type="submit" class="btn" style="margin-top:15px;">Add Item</button>
+            </form>
+
+            <!-- Order items list -->
+            <h3 style="margin-top:20px;">Current Items</h3>
+
+            <div th:if="${#lists.isEmpty(orderItems)}">
+                <p>No items added yet.</p>
+            </div>
+
+            <div th:if="${!#lists.isEmpty(orderItems)}">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Line Total</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="oi : ${orderItems}">
+                        <td th:text="${oi.menuItem.name}">Item</td>
+                        <td th:text="${oi.quantity}">1</td>
+                        <td th:text="'₹' + ${oi.price}">100</td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <div class="total-box">
+                    Total Amount: <span th:text="'₹' + ${totalAmount}">0</span>
+                </div>
+            </div>
+
+            <!-- Complete / Cancel buttons -->
+            <form th:action="@{'/waiter/table/' + ${table.tableNumber} + '/complete'}"
+                  method="post"
+                  style="display:inline-block; margin-top:15px;">
+                <input type="hidden" name="orderId" th:value="${order.id}"/>
+                <button type="submit" class="btn">Complete Order</button>
+            </form>
+
+            <form th:action="@{'/waiter/table/' + ${table.tableNumber} + '/cancel'}"
+                  method="post"
+                  style="display:inline-block; margin-top:15px; margin-left:10px;">
+                <input type="hidden" name="orderId" th:value="${order.id}"/>
+                <button type="submit" class="btn btn-danger">Cancel Order</button>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Simple JS to auto-calc line price and filter by category/sub-category
+    const menuSelect = document.getElementById('menuItemSelect');
+    const qtyInput   = document.getElementById('quantityInput');
+    const priceField = document.getElementById('linePrice');
+    const catSelect  = document.getElementById('categorySelect');
+    const subSelect  = document.getElementById('subCategorySelect');
+
+    function updatePrice() {
+        const option = menuSelect.options[menuSelect.selectedIndex];
+        const unit = option ? parseFloat(option.getAttribute('data-price')) || 0 : 0;
+        const qty = parseInt(qtyInput.value || '1');
+        priceField.value = unit && qty ? '₹ ' + (unit * qty).toFixed(2) : '';
+    }
+
+    function filterMenu() {
+        const cat = catSelect.value;
+        const sub = subSelect.value;
+
+        for (let i = 0; i < menuSelect.options.length; i++) {
+            const opt = menuSelect.options[i];
+            if (!opt.value) continue; // skip placeholder
+
+            const oCat = opt.getAttribute('data-category');
+            const oSub = opt.getAttribute('data-sub');
+
+            let visible = true;
+            if (cat && oCat !== cat) visible = false;
+            if (sub && oSub !== sub) visible = false;
+
+            opt.style.display = visible ? '' : 'none';
+        }
+        menuSelect.selectedIndex = 0;
+        priceField.value = '';
+    }
+
+    if (menuSelect && qtyInput && priceField) {
+        menuSelect.addEventListener('change', updatePrice);
+        qtyInput.addEventListener('input', updatePrice);
+        catSelect.addEventListener('change', filterMenu);
+        subSelect.addEventListener('change', filterMenu);
+    }
+</script>
+
+</body>
+</html>

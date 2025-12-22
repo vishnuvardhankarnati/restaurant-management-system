@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>The Royal Table</title>
+
+    <!-- Elegant Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --sky-100: #e8f7ff;
+            --sky-200: #cfeeff;
+            --sky-300: #9fe0ff;
+            --sky-400: #66c8ff;
+            --sky-500: #38b6ff;
+            --navy: #0b4f73;
+            --text-dark: #113644;
+            --muted: #4b6b75;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg, var(--sky-100) 0%, var(--white) 100%);
+            color: var(--text-dark);
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(to right, var(--sky-400), var(--sky-300));
+            color: var(--white);
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 3px 12px rgba(11,79,115,0.12);
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+        header h1 {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            letter-spacing: 1px;
+            color: var(--white);
+        }
+        nav a {
+            color: rgba(255,255,255,0.95);
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        nav a:hover {
+            color: rgba(255,255,255,1);
+            text-decoration: underline;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 70px 40px;
+            background: transparent;
+        }
+        section h2 {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+        section p {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* HERO */
+        #home {
+            background: linear-gradient(180deg, rgba(56,182,255,0.12), rgba(255,255,255,0.0)), url('https://images.pexels.com/photos/262047/pexels-photo-262047.jpeg') center/cover no-repeat;
+            text-align: center;
+            color: var(--navy);
+            padding: 130px 20px;
+            border-bottom: 6px solid rgba(56,182,255,0.25);
+        }
+        #home h2 {
+            font-size: 42px;
+            text-shadow: 0 2px 8px rgba(255,255,255,0.6);
+            color: var(--navy);
+        }
+        #home p {
+            color: var(--navy);
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background: var(--sky-500);
+            color: var(--white);
+            border: none;
+            padding: 12px 26px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 25px;
+            transition: transform .18s ease, box-shadow .18s ease;
+            box-shadow: 0 6px 18px rgba(56,182,255,0.18);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(56,182,255,0.22);
+        }
+
+        /* CHEF CARDS */
+        .chef-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        .chef-card {
+            background: var(--white);
+            width: 240px;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(15,64,90,0.06);
+            text-align: center;
+            border: 1px solid rgba(11,79,115,0.06);
+        }
+        .chef-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 10px auto;
+            border: 3px solid var(--sky-200);
+            display: block;
+            background: var(--sky-100);
+        }
+        .chef-name {
+            font-weight: 700;
+            font-size: 17px;
+            margin-bottom: 4px;
+            color: var(--navy);
+        }
+        .chef-role {
+            font-size: 13px;
+            color: var(--muted);
+        }
+        .chef-card p {
+            color: #486b74;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        /* GALLERY */
+        .gallery-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            justify-content: center;
+            margin-top: 35px;
+        }
+        .gallery-item {
+            width: 240px;
+            height: 150px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(11,79,115,0.06);
+            background: var(--white);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* CONTACT */
+        .contact-wrapper {
+            max-width: 750px;
+            margin: 40px auto 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        .contact-info, .contact-form {
+            flex: 1;
+            min-width: 260px;
+            background: var(--white);
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(11,79,115,0.04);
+            border: 1px solid rgba(11,79,115,0.04);
+        }
+
+        label {
+            font-weight: 600;
+            margin-top: 15px;
+            display: block;
+            color: var(--navy);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(11,79,115,0.12);
+            background: #fbfeff;
+            font-family: inherit;
+            color: var(--text-dark);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        footer {
+            background: linear-gradient(to right, var(--sky-300), var(--sky-400));
+            color: var(--white);
+            text-align: center;
+            padding: 18px;
+            font-size: 14px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.12);
+        }
+
+        /* Responsive */
+        @media (max-width: 760px) {
+            header { padding: 12px 18px; }
+            section { padding: 50px 18px; }
+            .chef-card { width: 100%; max-width: 340px; }
+            .gallery-item { width: calc(50% - 22px); }
+            .contact-wrapper { padding: 0 8px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>The Royal Table</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#chefs">Chefs</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact Us</a>
+        <a th:href="@{/login}">Login</a>
+    </nav>
+</header>
+
+<section id="home">
+    <h2>Welcome to The Royal Table</h2>
+    <p>Fine dining • Warm ambience • Authentic taste</p>
+    <a class="btn-primary" th:href="@{/login}">Admin / Waiter Login</a>
+</section>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p>The Royal Table blends authentic flavors with a luxury dining experience. Whether it’s a family dinner or a special celebration, we make every moment magical.</p>
+</section>
+
+<section id="chefs">
+    <h2>Our Chefs</h2>
+    <p>The culinary experts behind our signature dishes.</p>
+
+    <div class="chef-grid">
+        <div class="chef-card">
+            <img class="chef-avatar"
+                 src="https://images.pexels.com/photos/4252136/pexels-photo-4252136.jpeg?auto=compress&cs=tinysrgb&w=800"
+                 alt="Chef Arjun">
+            <div class="chef-name">Chef Arjun</div>
+            <div class="chef-role">Indian Cuisine</div>
+            <p>Master of tandoori, biryanis & traditional gravies.</p>
+        </div>
+
+        <div class="chef-card">
+            <img class="chef-avatar"
+                 src="https://images.pexels.com/photos/6192594/pexels-photo-6192594.jpeg?auto=compress&cs=tinysrgb&w=800"
+                 alt="Chef Meera">
+            <div class="chef-name">Chef Meera</div>
+            <div class="chef-role">Desserts & Pastry</div>
+            <p>Specialist in cakes, pastries & luxury desserts.</p>
+        </div>
+
+        <div class="chef-card">
+            <img class="chef-avatar"
+                 src="https://images.pexels.com/photos/887827/pexels-photo-887827.jpeg?auto=compress&cs=tinysrgb&w=800"
+                 alt="Chef Rahul">
+            <div class="chef-name">Chef Rahul</div>
+            <div class="chef-role">Grill & Continental</div>
+            <p>Expert in grilled meats, pasta & fusion dishes.</p>
+        </div>
+    </div>
+</section>
+
+<section id="gallery">
+    <h2>Gallery</h2>
+    <p>A glimpse of our ambience & signature dishes.</p>
+
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="https://vishwaratnahotel.com/wp-content/uploads/2024/11/Paneer-Tikka-1024x688.webp"
+                 alt="Veg Starters">
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://www.punjabibynature.ca/image/cache/catalog/Categories/Plate_Amritsari%20Dhaba%201670-600x315w.jpg"
+                 alt="Non-Veg Starters">
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://media.istockphoto.com/id/1403973419/photo/table-top-of-food-spread-on-table.jpg?s=612x612&w=0&k=20&c=2cROUMurZUtuvqF-bp8lViZ0wDXBNkZBcIjQj2QQlec="
+                 alt="Main Course">
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://tds.indianeagle.com/wp-content/uploads/2019/10/Best-Sweets-In-Hyderabad.jpg"
+                 alt="Desserts">
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://b.zmtcdn.com/data/pictures/9/3300299/51136d82c7b1ca9c56ab6c2833cd309b.jpg?fit=around|960:500&crop=960:500;*,*"
+                 alt="Family Dining">
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Feel free to reach out for reservations or feedback.</p>
+
+    <div class="contact-wrapper">
+        <div class="contact-info">
+            <p><strong>Address:</strong><br/>The Royal Table, Secunderabad, Hyderabad</p>
+            <p><strong>Phone:</strong><br/>+91 9392615956</p>
+            <p><strong>Email:</strong><br/>support@royaltable.com</p>
+            <p><strong>Timings:</strong><br/>11 AM – 11 PM (Mon–Sun)</p>
+        </div>
+
+        <div class="contact-form">
+            <form>
+                <label>Your Name</label>
+                <input type="text" placeholder="Enter your name"/>
+
+                <label>Email</label>
+                <input type="email" placeholder="Enter your email"/>
+
+                <label>Message</label>
+                <textarea placeholder="Write your message"></textarea>
+
+                <button type="button" class="btn-primary">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}">2025</span> The Royal Table. All rights reserved.
+</footer>
+
+</body>
+</html>
